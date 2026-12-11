@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Dad! 🎉</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); color: #fff; min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; overflow-x: hidden; }
+    .card { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 24px; padding: 32px 24px; max-width: 460px; width: 100%; text-align: center; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4); position: relative; z-index: 2; }
+    h1 { font-size: 1.8rem; margin-bottom: 12px; color: #ffd166; }
+    p { font-size: 1.05rem; line-height: 1.5; color: #e2e8f0; margin-bottom: 24px; }
+    .btn-group { display: flex; justify-content: center; gap: 16px; min-height: 60px; align-items: center; }
+    button { padding: 12px 26px; font-size: 1.05rem; font-weight: bold; border: none; border-radius: 50px; cursor: pointer; transition: transform 0.2s, background 0.2s; }
+    #yesBtn { background: #06d6a0; color: #073b4c; box-shadow: 0 4px 15px rgba(6, 214, 160, 0.4); position: relative; z-index: 5; }
+    #yesBtn:hover { transform: scale(1.08); }
+    #noBtn { background: #ef476f; color: white; position: relative; z-index: 10; }
+    #gallerySection, #finalSection { display: none; animation: fadeIn 0.6s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    .photo-frame { background: #fff; padding: 12px 12px 20px 12px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); margin-bottom: 20px; color: #1e293b; }
+    .photo-frame img { width: 100%; max-height: 380px; object-fit: contain; background: #f8fafc; border-radius: 10px; display: block; }
+    .caption { margin-top: 14px; font-size: 1rem; font-weight: 600; color: #1e293b; }
+    .counter { font-size: 0.85rem; color: #94a3b8; margin-bottom: 12px; }
+    .nav-btns { display: flex; justify-content: space-between; gap: 10px; }
+    .nav-btn { flex: 1; background: #ffd166; color: #073b4c; }
+    .nav-btn:disabled { background: rgba(255,255,255,0.2); color: rgba(255,255,255,0.4); cursor: not-allowed; }
+    .final-box { background: rgba(255, 209, 102, 0.15); border: 1px solid #ffd166; padding: 20px; border-radius: 16px; margin-top: 16px; }
+    .roast-text { background: rgba(239, 71, 111, 0.2); border: 1px dashed #ef476f; padding: 12px; border-radius: 12px; margin: 14px 0; font-size: 0.98rem; color: #fff; }
+    .confetti-piece { position: fixed; width: 10px; height: 10px; top: -10px; z-index: 999; pointer-events: none; animation: fall linear forwards; }
+    @keyframes fall { to { transform: translateY(105vh) rotate(720deg); opacity: 0; } }
+  </style>
+</head>
+<body>
+  <div class="card" id="prankSection">
+    <h1>🚨 Birthday Security Check 🚨</h1>
+    <p>Before unlocking your birthday surprise, please answer honestly:<br><br><strong>Are you officially the coolest, best dad ever?</strong></p>
+    <div class="btn-group">
+      <button id="yesBtn" onclick="startCelebration()">100% YES! 😎</button>
+      <button id="noBtn" onmouseover="dodgeButton()" ontouchstart="dodgeButton()">No 🙄</button>
+    </div>
+  </div>
+
+  <div class="card" id="gallerySection">
+    <h1>Happy Birthday, Dad! 🎂</h1>
+    <div class="counter" id="photoCounter">Memory 1 of 18</div>
+    <div class="photo-frame">
+      <img id="slideImg" src="pic1.jpg" alt="Dad Memory" onerror="tryNextExt(this)" />
+      <div class="caption" id="slideCaption">Looking sharp and effortless as always! ✨</div>
+    </div>
+    <div class="nav-btns">
+      <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)" disabled>⬅ Back</button>
+      <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Next Memory ➡</button>
+    </div>
+  </div>
+
+  <div class="card" id="finalSection">
+    <h1>🎉 Cheers to You, Dad! 🎉</h1>
+    <div class="final-box">
+      <p style="margin-bottom: 12px; color: #fff;">
+        Thank you for every road trip, every laugh, and always being our biggest rock. You truly have unbeatable taste in bikes 🏍️, cars 🚘, fashion 🕴️, and living life to the fullest...
+      </p>
+      <div class="roast-text">
+        ...<strong>EXCEPT</strong> when it comes to your music playlist! 🎶🙉 (Seriously, someone revoke your aux cord privileges immediately 😂🚫🎧)
+      </div>
+      <p style="margin-bottom: 0; font-weight: bold; color: #ffd166;">
+        Still wouldn't trade you for anyone! Wishing you the happiest birthday and an epic year ahead! ❤️🎂
+      </p>
+    </div>
+    <br />
+    <button id="yesBtn" onclick="fireConfetti()">Replay Confetti 🎊</button>
+    <br /><br />
+    <button style="background: transparent; color: #cbd5e1; font-size: 0.9rem; text-decoration: underline;" onclick="restartGallery()">Look through photos again</button>
+  </div>
+
+  <script>
+    const memories = [
+      { base: "pic1", caption: "Looking sharp and effortless as always! ✨" },
+      { base: "pic2", caption: "My favourite kind of happiness ❤️" },
+      { base: "pic3", caption: "Always busy handling business (even on coconut breaks) 📱🥥" },
+      { base: "pic4", caption: "Effortlessly cool—nobody pulls off sunglasses like you 😎" },
+      { base: "pic5", caption: "Best road trip co-pilot ever 🚗💨" },
+      { base: "pic6", caption: "Mountain views & the ultimate squad 🏔️🔥" },
+      { base: "pic7", caption: "Even the husky knows who the real boss is 🐺👑" },
+      { base: "pic8", caption: "Always ready for the next big adventure 🏍️⛰️" },
+      { base: "pic9", caption: "Bringing the best vibes to every party ✌️💚" },
+      { base: "pic10", caption: "Dressed to impress—here's to many more celebrations! 🥂✨" },
+      { base: "pic11", caption: "Shining brighter than the gold lights behind you ✨💛" },
+      { base: "pic12", caption: "Casual elegance—effortlessly owning the room 🕴️🔥" },
+      { base: "pic13", caption: "Surrounded by gifts and furry friends 🎁🐾" },
+      { base: "pic14", caption: "Conquering the desert dunes like a true explorer 🏜️😎" },
+      { base: "pic15", caption: "Official 'Deal With It' level unlocked 🕶️🔥" },
+      { base: "pic16", caption: "Here's to endless drives and memories together! ❤️🚘" },
+      { base: "pic17", caption: "Another legendary moment for the books 📸✨" },
+      { base: "pic18", caption: "The absolute coolest dad around! 🎉👑" }
+    ];
+
+    let idx = 0;
+    const exts = [".jpg", ".jpeg", ".png", ".JPG", ".JPEG"];
+    let extTry = 0;
+
+    function tryNextExt(el) {
+      extTry++;
+      if (extTry < exts.length) el.src = memories[idx].base + exts[extTry];
+    }
+
+    function dodgeButton() {
+      const noBtn = document.getElementById("noBtn");
+      const x = Math.floor(Math.random() * 200) - 100;
+      const y = Math.floor(Math.random() * 200) - 100;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    function fireConfetti() {
+      const colors = ["#ffd166", "#06d6a0", "#ef476f", "#118ab2", "#ffffff"];
+      for (let i = 0; i < 80; i++) {
+        const p = document.createElement("div");
+        p.className = "confetti-piece";
+        p.style.left = Math.random() * 100 + "vw";
+        p.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        p.style.animationDuration = (Math.random() * 2 + 1.5) + "s";
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 3500);
+      }
+    }
+
+    function startCelebration() {
+      fireConfetti();
+      document.getElementById("prankSection").style.display = "none";
+      document.getElementById("gallerySection").style.display = "block";
+      updateSlide();
+    }
+
+    function updateSlide() {
+      extTry = 0;
+      document.getElementById("slideImg").src = memories[idx].base + exts[0];
+      document.getElementById("slideCaption").innerText = memories[idx].caption;
+      document.getElementById("photoCounter").innerText = `Memory ${idx + 1} of ${memories.length}`;
+      document.getElementById("prevBtn").disabled = idx === 0;
+      document.getElementById("nextBtn").innerText = idx === memories.length - 1 ? "Final Surprise 🎁" : "Next Memory ➡";
+    }
+
+    function changeSlide(dir) {
+      if (dir === 1 && idx === memories.length - 1) {
+        document.getElementById("gallerySection").style.display = "none";
+        document.getElementById("finalSection").style.display = "block";
+        fireConfetti();
+        return;
+      }
+      idx += dir;
+      updateSlide();
+    }
+
+    function restartGallery() {
+      idx = 0;
+      document.getElementById("finalSection").style.display = "none";
+      document.getElementById("gallerySection").style.display = "block";
+      updateSlide();
+    }
+  </script>
+</body>
+</html>
